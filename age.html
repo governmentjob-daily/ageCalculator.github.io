@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Age Calculator</title>
+    <style>
+        /* CSS: वेबसाइट को सुंदर और मॉडर्न बनाने के लिए */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #4a148c;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        p.subtitle {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="date"]:focus {
+            border-color: #764ba2;
+        }
+
+        button {
+            width: 100%;
+            background: #764ba2;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.3);
+        }
+
+        button:hover {
+            background: #5a3782;
+            transform: translateY(-2px);
+        }
+
+        /* रिजल्ट का डिज़ाइन */
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            display: none; /* शुरू में छुपा रहेगा */
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-item {
+            font-size: 18px;
+            color: #333;
+            margin: 8px 0;
+        }
+
+        .result-item span {
+            color: #764ba2;
+            font-weight: bold;
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>उम्र कैलकुलेटर 🎂</h1>
+        <p class="subtitle">अपनी सही उम्र (साल, महीने और दिन) तुरंत जानें</p>
+
+        <div class="input-group">
+            <label for="dob">अपनी जन्मतिथि चुनें:</label>
+            <input type="date" id="dob" required>
+        </div>
+
+        <button onclick="calculateAge()">उम्र का पता लगाएं</button>
+
+        <!-- रिजल्ट यहाँ दिखेगा -->
+        <div class="result-box" id="resultBox">
+            <div class="result-item">आपकी उम्र है:</div>
+            <div class="result-item"><span id="years">0</span> साल</div>
+            <div class="result-item"><span id="months">0</span> महीने</div>
+            <div class="result-item"><span id="days">0</span> दिन</div>
+        </div>
+    </div>
+
+    <scrip
